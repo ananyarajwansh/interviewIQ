@@ -1,108 +1,114 @@
-# 🎯 InterviewIQ.AI
+<p align="center">
+  <img src="assets/banner.png" alt="InterviewIQ.AI Banner" width="100%" />
+</p>
 
-> Practice smarter. Interview better. Land the job.
+<p align="center">
+  <b>Practice smarter. Interview better. Land the job.</b>
+</p>
 
-AI-powered mock interview platform that generates role-specific questions, evaluates your answers in real-time, and tracks your progress — all with adaptive difficulty.
-
-🔗 **[Live Demo](https://interview-iq-frontend-rose.vercel.app)**
-
----
-
-## ✨ Features
-
-| Feature | Description |
-|---------|-------------|
-| 🤖 **AI Question Generation** | Role & experience-based questions with progressive difficulty |
-| 🎙️ **Voice Interview Mode** | Speak your answers with real-time timer simulation |
-| 📄 **Resume Parsing** | Upload your resume — get personalized project-based questions |
-| 📊 **Smart Evaluation** | AI scores confidence, communication & correctness (0-10) |
-| 📈 **History & Analytics** | Track performance trends with visual charts |
-| 📝 **PDF Reports** | Download detailed interview reports with improvement insights |
-| 🔐 **Google + Dev Auth** | Firebase Google login or quick developer access |
-| 💳 **Credits System** | Razorpay-integrated payment for premium sessions |
-
-## 🧪 Interview Modes
-
-- **Technical** — Deep technical questions based on your role & skills
-- **HR** — Behavioral and communication-focused evaluation
+<p align="center">
+  <a href="https://interview-iq-frontend-rose.vercel.app">
+    <img src="https://img.shields.io/badge/🔗_Live_Demo-Visit_Site-22c55e?style=for-the-badge" alt="Live Demo" />
+  </a>
+  &nbsp;
+  <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=white" alt="React" />
+  <img src="https://img.shields.io/badge/Express-5-000000?style=for-the-badge&logo=express&logoColor=white" alt="Express" />
+  <img src="https://img.shields.io/badge/Supabase-PostgreSQL-3FCF8E?style=for-the-badge&logo=supabase&logoColor=white" alt="Supabase" />
+  <img src="https://img.shields.io/badge/AI-Gemini_via_OpenRouter-8E75FF?style=for-the-badge" alt="AI" />
+</p>
 
 ---
+
+An AI-powered mock interview platform that generates **role-specific questions** from your resume, evaluates answers in real-time with **confidence/communication/correctness scoring**, and tracks your growth — all with adaptive difficulty progression.
+
+## ✨ What It Does
+
+<table>
+<tr>
+<td width="50%">
+
+### 🤖 AI-Powered Interviews
+- Generates 5 questions tailored to your **role, experience & resume**
+- Progressive difficulty: easy → medium → hard
+- HR and Technical interview modes
+
+</td>
+<td width="50%">
+
+### 📊 Smart Evaluation
+- Scores **confidence, communication & correctness** (0–10)
+- Natural human-like feedback on each answer
+- Overall performance scoring
+
+</td>
+</tr>
+<tr>
+<td width="50%">
+
+### 🎙️ Real Interview Simulation
+- Voice-enabled answers with speech recognition
+- Timer-based pressure like real interviews
+- AI avatar with video for immersive feel
+
+</td>
+<td width="50%">
+
+### 📈 Track Your Growth
+- Interview history with visual analytics
+- Performance trend charts via Recharts
+- Downloadable PDF reports with insights
+
+</td>
+</tr>
+</table>
 
 ## 🛠️ Tech Stack
 
-**Frontend** — React 19 · Vite · Tailwind CSS 4 · Redux Toolkit · Framer Motion · Recharts  
-**Backend** — Express 5 · Supabase (PostgreSQL) · JWT Auth · Cookie Sessions  
-**AI** — OpenRouter API (Gemini) for question generation & answer evaluation  
-**Payments** — Razorpay integration with test mode support  
-**Deployment** — Vercel (frontend) · Render (backend)
-
----
+```
+Frontend  →  React 19 · Vite · Tailwind CSS 4 · Redux Toolkit · Framer Motion
+Backend   →  Express 5 · Supabase (PostgreSQL) · JWT · Cookie Auth
+AI Layer  →  OpenRouter API (Google Gemini) — question gen + answer eval
+Payments  →  Razorpay with test mode support
+Auth      →  Firebase (Google OAuth) + Developer quick-access
+Deploy    →  Vercel (frontend) + Render (backend)
+```
 
 ## 🚀 Quick Start
 
 ```bash
-# Clone
-git clone https://github.com/ananyarajwansh/interviewIQ.git
-cd interviewIQ
+git clone https://github.com/ananyarajwansh/interviewIQ.git && cd interviewIQ
+```
 
-# Backend
-cd server
-npm install
-cp .env.example .env   # Add your keys
-npm run dev
-
-# Frontend (new terminal)
-cd client
-npm install
+**Backend:**
+```bash
+cd server && npm install
+# Create .env with: PORT, JWT_SECRET, OPENROUTER_API_KEY,
+# RAZORPAY keys, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, FRONTEND_URL
 npm run dev
 ```
 
-### Environment Variables
-
-**Server** (`.env`)
-```
-PORT=8000
-JWT_SECRET=your_jwt_secret
-OPENROUTER_API_KEY=your_openrouter_key
-RAZORPAY_KEY_ID=your_razorpay_key
-RAZORPAY_KEY_SECRET=your_razorpay_secret
-SUPABASE_URL=your_supabase_url
-SUPABASE_SERVICE_ROLE_KEY=your_supabase_key
-FRONTEND_URL=http://localhost:5173
+**Frontend:**
+```bash
+cd client && npm install
+# Create .env with: VITE_FIREBASE_* keys, VITE_SERVER_URL, VITE_RAZORPAY_KEY_ID
+npm run dev
 ```
 
-**Client** (`.env`)
+## 📁 Structure
+
 ```
-VITE_FIREBASE_APIKEY=your_firebase_key
-VITE_FIREBASE_AUTHDOMAIN=your_app.firebaseapp.com
-VITE_FIREBASE_PROJECTID=your_project_id
-VITE_SERVER_URL=http://localhost:8000
-VITE_RAZORPAY_KEY_ID=your_razorpay_key
+├── client/             # React + Vite frontend
+│   ├── src/components/    Step1SetUp · Step2Interview · AuthModel · Navbar
+│   ├── src/pages/         Home · Auth · InterviewPage · History · Pricing · Report
+│   └── src/redux/         User state management
+└── server/             # Express API backend
+    ├── controllers/       Auth · Interview · Payment · User
+    ├── services/          OpenRouter AI integration
+    └── models/            Supabase database queries
 ```
 
 ---
 
-## 📁 Project Structure
-
-```
-interviewIQ/
-├── client/          # React frontend (Vite)
-│   ├── src/
-│   │   ├── components/   # Reusable UI components
-│   │   ├── pages/        # Route pages
-│   │   ├── redux/        # State management
-│   │   └── utils/        # Helpers
-│   └── vercel.json       # SPA routing config
-└── server/          # Express backend
-    ├── controllers/      # Route handlers
-    ├── routes/           # API routes
-    ├── services/         # AI & business logic
-    ├── models/           # Supabase queries
-    └── middlewares/      # Auth middleware
-```
-
----
-
-## 📄 License
-
-MIT © [Ananya Rajwansh](https://github.com/ananyarajwansh)
+<p align="center">
+  Built with 💚 by <a href="https://github.com/ananyarajwansh">Ananya Rajwansh</a>
+</p>
